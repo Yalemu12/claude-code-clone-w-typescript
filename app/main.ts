@@ -24,7 +24,7 @@ async function main() {
     tools: [
       {
         type: "function",
-        fuction: {
+        function: {
           name: "Read",
           description: "Read and be able to return the contents of a file",
           parameters: {
