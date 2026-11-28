@@ -41,7 +41,7 @@ async function main() {
       },
     ],
   });
-
+  const tool_call = response.choices[0].tool_calls
   if (!response.choices || response.choices.length === 0) {
     throw new Error("no choices in response");
   }
