@@ -41,10 +41,28 @@ async function main() {
       },
     ],
   });
-  const tool_call = response.choices[0].tool_calls
+  }
   if (!response.choices || response.choices.length === 0) {
     throw new Error("no choices in response");
   }
+  const toolcalling = response.choices[0].message.tool_calls
+  if (toolcalling && toolcalling.length > 0) {
+    if (toolcalling[0].function.name == "Read") {
+      const functionArguments = JSON.parse(toolcalling[0].function.arguments);
+      const filePath = functionArguments.file_path;
+      const fileContents = await Bun.file(filePath).text();
+      process.stdout.write(fileContents);
+    } else {
+      console.error("No tool call found", toolcalling);
+    }
+
+  } else {
+    const message = response.choices[0].message;
+    if (message.content) {
+      process.stdout.write(message.content);
+    }
+  }  
+
 
   // You can use print statements as follows for debugging, they'll be visible when running tests.
   console.error("Logs from your program will appear here!");
